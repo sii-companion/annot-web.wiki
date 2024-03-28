@@ -161,7 +161,21 @@ cd /www/companion/annot-web
 
 #### *Install genometools*
 
-sudo apt-get install genometools
+cd ~
+
+wget https://github.com/genometools/genometools/archive/refs/tags/v1.6.3.tar.gz genometools-1.6.3.tar.gz
+
+tar xzf v1.6.3.tar.gz
+
+cd genometools-1.6.3/
+
+make cairo=no
+
+sudo make prefix=/usr cairo=no install
+
+cd ..
+
+rm -f v1.6.3.tar.gz
 
  
 
