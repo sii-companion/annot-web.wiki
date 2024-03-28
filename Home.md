@@ -136,7 +136,7 @@ Simply change into the directories with Companion or the web app as the `compani
     git fetch
     git checkout tags/vX.X.X -b vX.X.X
 
- Restart the web service to pick up the changes.
+ Restart the web service to pick up the changes. See https://github.com/sii-companion/annot-web/wiki/Checking-out-Companion-releases for more info.
 
 ## Importing reference databases
 
