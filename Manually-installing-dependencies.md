@@ -163,7 +163,7 @@ cd /www/companion/annot-web
 
 cd ~
 
-wget https://github.com/genometools/genometools/archive/refs/tags/v1.6.3.tar.gz genometools-1.6.3.tar.gz
+wget https://github.com/genometools/genometools/archive/refs/tags/v1.6.3.tar.gz
 
 tar xzf v1.6.3.tar.gz
 
