@@ -825,9 +825,17 @@ echo "export ALIGNMENT\_TOOL\_PATH=/home/companion/gth-1.7.3-Linux\_x86\_64-64bi
 
 rm gth-1.7.3-Linux\_x86\_64-64bit.tar.gz
 
+
+
+\# TSEBRA
+
+cd ~
+
+git clone https://github.com/Gaius-Augustus/TSEBRA
+
+echo "export TSEBRA\_PATH=/home/companion/TSEBRA/bin" &gt;&gt; ~/.bashrc
  
 
- 
 
 #### *Install nucmer v4*
 
