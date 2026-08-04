@@ -198,6 +198,33 @@ A ruby gem [whenever](https://github.com/javan/whenever) has been used to create
 
 in the directory `/www/companion/annot-web` in order to create the cron job that conforms to the latest code in `schedule.rb`.
 
+### Checking for and deleting abandoned job work directories
+Sometimes, inexplicably, failed job work directories might not be removed as part of this scheduled `expire_old` workflow (perhaps due to a server reset during operation?). When storage is an issue, it is worth manually checking whether this accounts for a significant part of it.
+
+Preview the exact targets immediately beforehand:
+
+    find /data/work \
+      -mindepth 1 -maxdepth 1 \
+      -type d \
+      ! -newermt '6 months ago' \
+      -print0 |
+    while IFS= read -r -d '' dir; do
+      size=$(du -sb "$dir" | cut -f1)
+      human=$(du -sh "$dir" | cut -f1)
+      modified=$(stat -c '%y' "$dir" | cut -d. -f1)
+      printf '%s\t%s\t%s\t%s\n' "$size" "$human" "$modified" "$dir"
+    done |
+    sort -nr |
+    cut -f2-
+
+The following deletes all directories directly under /data/work whose directory modification time is older than six months:
+
+    find /data/work \
+      -mindepth 1 -maxdepth 1 \
+      -type d \
+      ! -newermt '6 months ago' \
+      -exec rm -rf -- {} +
+
 ## Restarting jobs that have failed
 Sometimes you might diagnose a process failure that results in job failure and want to restart the job from where it left off (i.e. prevent all the previously successful processes from having to run again).
 
